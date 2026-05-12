@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Analysis Report — SANZ NeoCV AI</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="stylesheet" href="css/dashboard.css"/>
-  <link rel="stylesheet" href="css/responsive.css"/>
+<link rel="stylesheet" href="/frontend/css/style.css"/>
+<link rel="stylesheet" href="/frontend/css/dashboard.css"/>
+<link rel="stylesheet" href="/frontend/css/responsive.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
@@ -23,15 +23,28 @@
         <span class="user-role">Resume Analyst</span>
       </div>
     </div>
-    <nav class="sidebar-nav">
-      <a href="dashboard.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
-      <a href="upload.html" class="nav-item"><span class="nav-icon">↑</span> Upload Resume</a>
-      <a href="result.html" class="nav-item active"><span class="nav-icon">◈</span> Analysis Report</a>
-      <a href="dashboard.html#history" class="nav-item"><span class="nav-icon">≡</span> Resume History</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="index.html" class="nav-item logout"><span class="nav-icon">⏻</span> Logout</a>
-    </div>
+<nav class="sidebar-nav">
+  <a href="/frontend/dashboard.html" class="nav-item">
+    <span class="nav-icon">⬡</span> Dashboard
+  </a>
+
+  <a href="/frontend/upload.html" class="nav-item">
+    <span class="nav-icon">↑</span> Upload Resume
+  </a>
+
+  <a href="/frontend/result.html" class="nav-item active">
+    <span class="nav-icon">◈</span> Analysis Report
+  </a>
+
+  <a href="/frontend/dashboard.html#history" class="nav-item">
+    <span class="nav-icon">≡</span> Resume History
+  </a>
+</nav>
+<div class="sidebar-bottom">
+  <a href="/frontend/index.html" class="nav-item logout">
+    <span class="nav-icon">⏻</span> Logout
+  </a>
+</div>
   </aside>
 
   <button class="sidebar-toggle" id="sidebarToggle">☰</button>
@@ -42,10 +55,15 @@
         <h1>Analysis Report <span class="blink-cursor">_</span></h1>
         <p class="file-analyzed" id="fileAnalyzed">resume.pdf — Analyzed just now</p>
       </div>
-      <div class="dash-actions">
-        <button class="btn-ghost btn-sm" id="downloadReport">⬇ Download Report</button>
-        <a href="upload.html" class="btn-primary btn-sm">+ New Analysis</a>
-      </div>
+<div class="dash-actions">
+  <button class="btn-ghost btn-sm" id="downloadReport">
+    ⬇ Download Report
+  </button>
+
+  <a href="/frontend/upload.html" class="btn-primary btn-sm">
+    + New Analysis
+  </a>
+</div>
     </header>
 
     <!-- Result Hero -->
@@ -185,7 +203,7 @@
     </div>
   </main>
 
-  <script src="js/dashboard.js"></script>
-  <script src="js/result.js"></script>
+<script src="/frontend/js/dashboard.js"></script>
+<script src="/frontend/js/result.js"></script>
 </body>
 </html>

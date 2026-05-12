@@ -4,9 +4,9 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Upload Resume — SANZ NeoCV AI</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="stylesheet" href="css/dashboard.css"/>
-  <link rel="stylesheet" href="css/responsive.css"/>
+<link rel="stylesheet" href="/frontend/css/style.css"/>
+<link rel="stylesheet" href="/frontend/css/dashboard.css"/>
+<link rel="stylesheet" href="/frontend/css/responsive.css"/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
 </head>
 <body class="dashboard-body">
@@ -22,16 +22,32 @@
         <span class="user-role">Resume Analyst</span>
       </div>
     </div>
-    <nav class="sidebar-nav">
-      <a href="dashboard.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
-      <a href="upload.html" class="nav-item active"><span class="nav-icon">↑</span> Upload Resume</a>
-      <a href="result.html" class="nav-item"><span class="nav-icon">◈</span> Analysis Report</a>
-      <a href="dashboard.html#history" class="nav-item"><span class="nav-icon">≡</span> Resume History</a>
-      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Settings</a>
-    </nav>
-    <div class="sidebar-bottom">
-      <a href="index.html" class="nav-item logout" id="logoutBtn"><span class="nav-icon">⏻</span> Logout</a>
-    </div>
+<nav class="sidebar-nav">
+  <a href="/frontend/dashboard.html" class="nav-item">
+    <span class="nav-icon">⬡</span> Dashboard
+  </a>
+
+  <a href="/frontend/upload.html" class="nav-item active">
+    <span class="nav-icon">↑</span> Upload Resume
+  </a>
+
+  <a href="/frontend/result.html" class="nav-item">
+    <span class="nav-icon">◈</span> Analysis Report
+  </a>
+
+  <a href="/frontend/dashboard.html#history" class="nav-item">
+    <span class="nav-icon">≡</span> Resume History
+  </a>
+
+  <a href="#" class="nav-item">
+    <span class="nav-icon">⚙</span> Settings
+  </a>
+</nav>
+<div class="sidebar-bottom">
+  <a href="/frontend/index.html" class="nav-item logout" id="logoutBtn">
+    <span class="nav-icon">⏻</span> Logout
+  </a>
+</div>
   </aside>
 
   <button class="sidebar-toggle" id="sidebarToggle">☰</button>
@@ -186,6 +202,6 @@
     </div>
   </main>
 
-  <script src="js/upload.js"></script>
+<script src="/frontend/js/upload.js"></script>
 </body>
 </html>

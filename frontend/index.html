@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>SANZ NeoCV AI — Analyze. Improve. Get Hired.</title>
-  <link rel="stylesheet" href="css/style.css"/>
-  <link rel="stylesheet" href="css/responsive.css"/>
+<link rel="stylesheet" href="/frontend/css/style.css"/>
+<link rel="stylesheet" href="/frontend/css/responsive.css"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
   <link rel="manifest" href="manifest.json">
@@ -15,7 +15,7 @@
 <body>
 <div class="loader-screen" id="loader">
 
-  <img src="sanz.png" class="loader-logo">
+<img src="/frontend/sanz.png" class="loader-logo">
 
   <h1 class="loader-title">
     SANZ <span>NeoCV AI</span>
@@ -37,7 +37,7 @@
   <nav class="navbar">
 <div class="nav-logo">
 
-  <img src="sanz.png" class="nav-logo-img">
+<img src="/frontend/sanz.png" class="nav-logo-img">
 
   <div>
     <span class="logo-text">SANZ</span>
@@ -45,24 +45,28 @@
   </div>
 
 </div>
-    <ul class="nav-links">
-      <li><a href="#features">Features</a></li>
-      <li><a href="#how-it-works">How It Works</a></li>
-      <li><a href="login.html">Login</a></li>
-      <li><a href="register.html" class="btn-nav-cta">Get Started</a></li>
-    </ul>
+<ul class="nav-links">
+  <li><a href="#features">Features</a></li>
+  <li><a href="#how-it-works">How It Works</a></li>
+  <li><a href="/frontend/login.html">Login</a></li>
+  <li>
+    <a href="/frontend/register.html" class="btn-nav-cta">
+      Get Started
+    </a>
+  </li>
+</ul>
     <button class="hamburger" id="hamburger" aria-label="Toggle menu">
       <span></span><span></span><span></span>
     </button>
   </nav>
 
   <!-- Mobile Nav -->
-  <div class="mobile-nav" id="mobileNav">
-    <a href="#features">Features</a>
-    <a href="#how-it-works">How It Works</a>
-    <a href="login.html">Login</a>
-    <a href="register.html">Register</a>
-  </div>
+<div class="mobile-nav" id="mobileNav">
+  <a href="#features">Features</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="/frontend/login.html">Login</a>
+  <a href="/frontend/register.html">Register</a>
+</div>
 
   <!-- Hero Section -->
   <section class="hero">
@@ -80,8 +84,8 @@
       and gives you actionable intelligence to beat the bots and land the interview.
     </p>
     <div class="hero-actions">
-      <a href="upload.html" class="btn-primary">
-        <span class="btn-icon">⟶</span> Analyze Resume
+<a href="/frontend/upload.html" class="btn-primary">
+          <span class="btn-icon">⟶</span> Analyze Resume
       </a>
       <a href="#how-it-works" class="btn-ghost">See How It Works</a>
     </div>
@@ -188,8 +192,8 @@
     <div class="cta-bg-glow"></div>
     <h2>Ready to Beat the ATS?</h2>
     <p>Join thousands of job seekers getting smarter about their resumes.</p>
-    <a href="register.html" class="btn-primary btn-large">
-      <span>Start Free Analysis</span> <span class="btn-arrow">→</span>
+<a href="/frontend/register.html" class="btn-primary btn-large">
+        <span>Start Free Analysis</span> <span class="btn-arrow">→</span>
     </a>
   </section>
 
@@ -199,7 +203,7 @@
   <div class="footer-grid">
 
     <div class="footer-brand">
-      <img src="sanz.png" class="footer-logo-img">
+<img src="/frontend/sanz.png" class="footer-logo-img">
 
       <h2>SANZ NeoCV AI</h2>
 
@@ -252,13 +256,13 @@
 
 </footer>
 
-  <script src="js/particles.js"></script>
-  <script src="js/main.js"></script>
+<script src="/frontend/js/particles.js"></script>
+<script src="/frontend/js/main.js"></script>
 
   <script>
 if ("serviceWorker" in navigator) {
   navigator.serviceWorker
-    .register("service-worker.js")
+.register("/frontend/service-worker.js")
     .then(() => console.log("SW Registered"));
 }
 </script>
