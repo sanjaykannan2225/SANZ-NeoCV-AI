@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Analysis Report — SANZ NeoCV AI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-bracket">[</span><span class="logo-text">SANZ</span><span class="logo-accent">NeoCV</span><span class="logo-bracket">]</span>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">J</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">John Doe</span>
+        <span class="user-role">Resume Analyst</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
+      <a href="upload.html" class="nav-item"><span class="nav-icon">↑</span> Upload Resume</a>
+      <a href="result.html" class="nav-item active"><span class="nav-icon">◈</span> Analysis Report</a>
+      <a href="dashboard.html#history" class="nav-item"><span class="nav-icon">≡</span> Resume History</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item logout"><span class="nav-icon">⏻</span> Logout</a>
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <div class="dash-greeting">
+        <h1>Analysis Report <span class="blink-cursor">_</span></h1>
+        <p class="file-analyzed" id="fileAnalyzed">resume.pdf — Analyzed just now</p>
+      </div>
+      <div class="dash-actions">
+        <button class="btn-ghost btn-sm" id="downloadReport">⬇ Download Report</button>
+        <a href="upload.html" class="btn-primary btn-sm">+ New Analysis</a>
+      </div>
+    </header>
+
+    <!-- Result Hero -->
+    <div class="result-hero">
+      <div class="result-score-card">
+        <div class="result-score-ring">
+          <svg viewBox="0 0 200 200">
+            <defs>
+              <linearGradient id="resGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#00ff88"/>
+                <stop offset="100%" style="stop-color:#00ccff"/>
+              </linearGradient>
+            </defs>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#1a1a1a" stroke-width="16"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="url(#resGrad)"
+              stroke-width="16" stroke-linecap="round"
+              stroke-dasharray="502" stroke-dashoffset="502"
+              transform="rotate(-90 100 100)"
+              id="resultScoreRing" class="score-ring"/>
+          </svg>
+          <div class="result-score-center">
+            <span class="ats-score-val" id="resultScore">0</span>
+            <span class="ats-score-pct">%</span>
+            <span class="ats-score-label">ATS Score</span>
+          </div>
+        </div>
+        <div class="result-verdict" id="resultVerdict">
+          <span class="verdict-badge" id="verdictBadge">Analyzing...</span>
+          <p id="verdictText">Your resume is being evaluated against ATS standards.</p>
+        </div>
+      </div>
+
+      <div class="result-quick-stats">
+        <div class="quick-stat">
+          <span class="qs-val" id="qsSkills">0</span>
+          <span class="qs-label">Skills Found</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-val warn" id="qsMissing">0</span>
+          <span class="qs-label">Missing Skills</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-val" id="qsKeywords">0</span>
+          <span class="qs-label">Keywords Matched</span>
+        </div>
+        <div class="quick-stat">
+          <span class="qs-val" id="qsRole">—</span>
+          <span class="qs-label">Target Role</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Result Grid -->
+    <div class="result-grid">
+      <!-- ATS Breakdown -->
+      <div class="dash-card">
+        <div class="card-header"><h2>ATS Score Breakdown</h2></div>
+        <div class="score-breakdown-list" id="scoreBreakdown">
+          <div class="sb-item">
+            <div class="sb-top">
+              <span class="sb-label">Skills Match</span>
+              <span class="sb-val" id="sbSkills">0/40</span>
+            </div>
+            <div class="breakdown-bar"><div class="breakdown-fill" id="sbSkillsBar" style="width:0%"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-top">
+              <span class="sb-label">Keyword Density</span>
+              <span class="sb-val" id="sbKeywords">0/20</span>
+            </div>
+            <div class="breakdown-bar"><div class="breakdown-fill" id="sbKeywordsBar" style="width:0%"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-top">
+              <span class="sb-label">Experience Section</span>
+              <span class="sb-val" id="sbExperience">0/20</span>
+            </div>
+            <div class="breakdown-bar"><div class="breakdown-fill" id="sbExperienceBar" style="width:0%"></div></div>
+          </div>
+          <div class="sb-item">
+            <div class="sb-top">
+              <span class="sb-label">Education & Projects</span>
+              <span class="sb-val" id="sbEducation">0/20</span>
+            </div>
+            <div class="breakdown-bar"><div class="breakdown-fill" id="sbEducationBar" style="width:0%"></div></div>
+          </div>
+        </div>
+        <div class="chart-container" style="height:200px; margin-top:1rem;">
+          <canvas id="breakdownChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Detected Skills -->
+      <div class="dash-card">
+        <div class="card-header">
+          <h2>Detected Skills</h2>
+          <span class="card-count" id="resultSkillCount">0</span>
+        </div>
+        <div class="skills-grid" id="resultSkillsGrid">
+          <div class="empty-state">No skills detected yet</div>
+        </div>
+      </div>
+
+      <!-- Missing Skills -->
+      <div class="dash-card">
+        <div class="card-header">
+          <h2>Missing Skills <span class="warn-badge" id="missingCount">0</span></h2>
+          <span class="card-tag warn-tag">GAPS</span>
+        </div>
+        <p class="missing-intro">Add these skills to your resume to improve your ATS score:</p>
+        <div class="missing-tags" id="resultMissingSkills">
+          <div class="empty-state">Select a target role on the upload page to see gaps</div>
+        </div>
+      </div>
+
+      <!-- AI Recommendations -->
+      <div class="dash-card full-width">
+        <div class="card-header">
+          <h2>AI Improvement Recommendations</h2>
+          <span class="card-tag ai-tag">AI POWERED</span>
+        </div>
+        <div class="ai-suggestions-grid" id="resultSuggestions">
+          <div class="empty-state">No suggestions yet</div>
+        </div>
+      </div>
+
+      <!-- Extracted Text Preview -->
+      <div class="dash-card full-width">
+        <div class="card-header">
+          <h2>Extracted Resume Text</h2>
+          <button class="btn-ghost btn-sm" id="toggleText">Show / Hide</button>
+        </div>
+        <div class="extracted-text" id="extractedText" style="display:none;">
+          <pre id="extractedPre">No text extracted yet.</pre>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/dashboard.js"></script>
+  <script src="js/result.js"></script>
+</body>
+</html>

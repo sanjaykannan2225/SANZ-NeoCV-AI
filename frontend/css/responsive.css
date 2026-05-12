@@ -1,0 +1,213 @@
+/* ============================================================
+   SANZ NeoCV AI — responsive.css
+   Mobile-first responsive overrides
+   ============================================================ */
+
+/* ── Tablet: 1024px ── */
+@media (max-width: 1024px) {
+  /* Stats row → 2 cols */
+  .stats-row { grid-template-columns: repeat(2, 1fr); }
+
+  /* Dashboard grid → 1 col */
+  .dash-grid { grid-template-columns: 1fr; }
+  .ats-card, .skills-card,
+  .suggestions-card, .missing-card,
+  .chart-card, .chart-card.chart-sm { grid-column: 1; }
+
+  /* Result grid → 1 col */
+  .result-grid { grid-template-columns: 1fr; }
+
+  /* Upload layout */
+  .upload-layout { grid-template-columns: 1fr; }
+  .upload-info-panel { display: none; }
+
+  /* Auth container → stacked */
+  .auth-container {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+  .auth-left { display: none; }
+}
+
+/* ── Mobile: 768px ── */
+@media (max-width: 768px) {
+  /* Navbar */
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+  .navbar { padding: 1rem 1.5rem; }
+
+  /* Hero */
+  .hero { padding: 100px 1.5rem 3rem; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+  .hero-actions { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-ghost { width: 100%; max-width: 300px; justify-content: center; }
+
+  /* Features */
+  .features-grid { grid-template-columns: 1fr; }
+
+  /* Steps */
+  .steps { flex-direction: column; align-items: center; }
+  .step-line { display: none; }
+
+  /* Sidebar */
+  .sidebar {
+    transform: translateX(-100%);
+    z-index: 300;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.5);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-toggle { display: flex; }
+
+  /* Dashboard main — no left margin when sidebar hidden */
+  .dashboard-main {
+    margin-left: 0;
+    padding: 1rem;
+    padding-top: 4rem; /* space for toggle button */
+  }
+
+  /* Stats row → 1 col on mobile */
+  .stats-row { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+  /* ATS meter — stack vertically */
+  .ats-meter-wrapper { flex-direction: column; align-items: center; }
+  .ats-breakdown { width: 100%; }
+
+  /* Result hero */
+  .result-hero { flex-direction: column; }
+  .result-score-card { flex-direction: column; align-items: center; text-align: center; }
+  .result-quick-stats { width: 100%; }
+  .result-verdict { max-width: none; text-align: center; }
+
+  /* Dash header */
+  .dash-header { flex-direction: column; }
+  .dash-actions { width: 100%; justify-content: flex-end; }
+
+  /* History table */
+  .history-table th:nth-child(4),
+  .history-table td:nth-child(4) { display: none; }
+
+  /* Upload zone */
+  .upload-zone { padding: 2rem 1rem; }
+  .upload-zone h2 { font-size: 1rem; }
+
+  /* Auth */
+  .auth-container {
+    grid-template-columns: 1fr;
+    border-radius: var(--radius);
+  }
+  .auth-card { padding: 1.75rem 1.5rem; }
+  .back-link { top: 1rem; left: 1rem; }
+}
+
+/* ── Small Mobile: 480px ── */
+@media (max-width: 480px) {
+  /* Stats → single col */
+  .stats-row { grid-template-columns: 1fr; }
+
+  /* Headings scale down */
+  .dash-greeting h1 { font-size: 1.1rem; }
+
+  /* Sidebar toggle repositioned */
+  .sidebar-toggle { top: 0.75rem; left: 0.75rem; }
+
+  /* Upload zone */
+  .upload-icon-wrap { width: 60px; height: 60px; }
+  .upload-icon { font-size: 1.8rem; }
+
+  /* Result ring */
+  .result-score-ring { width: 140px; height: 140px; }
+  .ats-meter { width: 150px; height: 150px; }
+
+  /* History table — hide more cols */
+  .history-table th:nth-child(3),
+  .history-table td:nth-child(3) { display: none; }
+
+  /* Quick stats 1 col */
+  .result-quick-stats { grid-template-columns: repeat(2, 1fr); }
+
+  /* Chart min-height */
+  .chart-container { height: 180px; }
+
+  /* Hero stats wrap */
+  .hero-stats { gap: 1rem; }
+  .stat-divider { display: none; }
+
+  /* Footer links */
+  .footer-links { gap: 1rem; flex-wrap: wrap; }
+}
+
+/* ── Sidebar overlay on mobile ── */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 299;
+  backdrop-filter: blur(4px);
+}
+.sidebar-overlay.show { display: block; }
+
+/* ── Landscape phone fix ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero { padding: 80px 2rem 2rem; min-height: auto; }
+  .auth-container { min-height: auto; }
+}
+
+/* ── Print styles ── */
+@media print {
+  .sidebar, .sidebar-toggle, #particleCanvas,
+  .dash-header .dash-actions, .nav-item.logout { display: none !important; }
+  .dashboard-main { margin-left: 0 !important; }
+  body { background: white; color: black; }
+  .dash-card { border: 1px solid #ccc; break-inside: avoid; }
+}
+
+@media screen and (max-width: 768px){
+
+    .sidebar{
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 65px;
+        height: 100vh;
+        z-index: 1000;
+    }
+
+    .main-content{
+        margin-left: 65px !important;
+        width: calc(100% - 65px) !important;
+        padding: 10px !important;
+        overflow-x: hidden;
+    }
+
+    .dashboard-container,
+    .dashboard-grid,
+    .cards,
+    .charts{
+        width: 100% !important;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .card,
+    .chart-card,
+    .history-card,
+    .upload-box,
+    .result-card{
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    table{
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    img,
+    canvas{
+        max-width: 100%;
+        height: auto;
+    }
+}

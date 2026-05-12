@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SANZ NeoCV AI — Analyze. Improve. Get Hired.</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#00ff88">
+</head>
+<body>
+<div class="loader-screen" id="loader">
+
+  <img src="sanz.png" class="loader-logo">
+
+  <h1 class="loader-title">
+    SANZ <span>NeoCV AI</span>
+  </h1>
+
+  <p class="loader-subtitle">
+    ANALYZE • IMPROVE • GET HIRED
+  </p>
+
+  <div class="loader-line"></div>
+
+</div>
+
+</div>
+  <!-- Particle Background Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Navigation -->
+  <nav class="navbar">
+<div class="nav-logo">
+
+  <img src="sanz.png" class="nav-logo-img">
+
+  <div>
+    <span class="logo-text">SANZ</span>
+    <span class="logo-accent">NeoCV AI</span>
+  </div>
+
+</div>
+    <ul class="nav-links">
+      <li><a href="#features">Features</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="register.html" class="btn-nav-cta">Get Started</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#features">Features</a>
+    <a href="#how-it-works">How It Works</a>
+    <a href="login.html">Login</a>
+    <a href="register.html">Register</a>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="pulse-dot"></span>
+      AI-Powered Resume Intelligence
+    </div>
+    <h1 class="hero-title">
+      <span class="line1">ANALYZE.</span>
+      <span class="line2">IMPROVE.</span>
+      <span class="line3 neon-text">GET HIRED.</span>
+    </h1>
+    <p class="hero-sub">
+      Upload your resume. Our AI engine extracts skills, calculates your ATS score,
+      and gives you actionable intelligence to beat the bots and land the interview.
+    </p>
+    <div class="hero-actions">
+      <a href="upload.html" class="btn-primary">
+        <span class="btn-icon">⟶</span> Analyze Resume
+      </a>
+      <a href="#how-it-works" class="btn-ghost">See How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num" data-target="94">0</span><span>%</span>
+        <span class="stat-label">ATS Pass Rate</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="12000">0</span><span>+</span>
+        <span class="stat-label">Resumes Analyzed</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <span class="stat-num" data-target="200">0</span><span>+</span>
+        <span class="stat-label">Skills Detected</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-tag">// CAPABILITIES</span>
+      <h2>What NeoCV AI Does</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🧠</div>
+        <h3>AI Skill Extraction</h3>
+        <p>Automatically detects 200+ technical and soft skills from your resume text with precision.</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card featured">
+        <div class="feature-badge">CORE</div>
+        <div class="feature-icon">📊</div>
+        <h3>ATS Score Engine</h3>
+        <p>Calculates your Applicant Tracking System score across skills, keywords, experience, and education.</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>Job Role Matching</h3>
+        <p>Matches your resume against target job descriptions and shows gap analysis instantly.</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>AI Suggestions</h3>
+        <p>Get intelligent improvement recommendations powered by language model analysis.</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📈</div>
+        <h3>Visual Analytics</h3>
+        <p>Interactive charts and dashboards to visualize your resume strength at a glance.</p>
+        <div class="feature-glow"></div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📄</div>
+        <h3>PDF Report Export</h3>
+        <p>Download a complete analysis report to share with mentors or track your progress.</p>
+        <div class="feature-glow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="section-header">
+      <span class="section-tag">// PROCESS</span>
+      <h2>Three Steps to a Better Resume</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <h3>Upload Your Resume</h3>
+          <p>Drag and drop your PDF resume. Our parser extracts every word intelligently.</p>
+        </div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <h3>AI Analyzes It</h3>
+          <p>The AI engine detects skills, scores keywords, and evaluates against ATS criteria.</p>
+        </div>
+        <div class="step-line"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <h3>Get Your Report</h3>
+          <p>Receive a detailed breakdown with your ATS score, missing skills, and improvement tips.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-bg-glow"></div>
+    <h2>Ready to Beat the ATS?</h2>
+    <p>Join thousands of job seekers getting smarter about their resumes.</p>
+    <a href="register.html" class="btn-primary btn-large">
+      <span>Start Free Analysis</span> <span class="btn-arrow">→</span>
+    </a>
+  </section>
+
+  <!-- Footer -->
+<footer class="main-footer">
+
+  <div class="footer-grid">
+
+    <div class="footer-brand">
+      <img src="sanz.png" class="footer-logo-img">
+
+      <h2>SANZ NeoCV AI</h2>
+
+      <p>
+        AI-powered resume intelligence platform designed to analyze,
+        optimize, and improve resumes for better ATS performance
+        and hiring success.
+      </p>
+    </div>
+
+    <div class="footer-links-box">
+      <h3>Platform</h3>
+
+      <a href="#">Home</a>
+      <a href="#">Features</a>
+      <a href="#">How It Works</a>
+      <a href="#">Login</a>
+    </div>
+
+    <div class="footer-links-box">
+      <h3>Features</h3>
+
+      <a href="#">ATS Analysis</a>
+      <a href="#">Skill Detection</a>
+      <a href="#">Resume Insights</a>
+      <a href="#">AI Suggestions</a>
+    </div>
+
+    <div class="footer-links-box">
+      <h3>Contact</h3>
+
+      <p>Email : sanjaykannan2225@gmail.com</p>
+      <p>Platform : SANZ NeoCV AI</p>
+      <p>Status : Active</p>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 SANZ NeoCV AI • All Rights Reserved
+    </p>
+
+    <p class="developer-credit">
+      Developed By <span>Sanjay K</span>
+    </p>
+
+  </div>
+
+</footer>
+
+  <script src="js/particles.js"></script>
+  <script src="js/main.js"></script>
+
+  <script>
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker
+    .register("service-worker.js")
+    .then(() => console.log("SW Registered"));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "name": "SANZ NeoCV AI",
+  "short_name": "SANZ AI",
+  "start_url": "/frontend/index.html",
+  "display": "standalone",
+  "background_color": "#000000",
+  "theme_color": "#00ff88",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "sanzlo.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "sanzlo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

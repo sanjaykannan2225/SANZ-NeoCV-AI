@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Upload Resume — SANZ NeoCV AI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar (same as dashboard) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-bracket">[</span><span class="logo-text">SANZ</span><span class="logo-accent">NeoCV</span><span class="logo-bracket">]</span>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">J</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">John Doe</span>
+        <span class="user-role">Resume Analyst</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item"><span class="nav-icon">⬡</span> Dashboard</a>
+      <a href="upload.html" class="nav-item active"><span class="nav-icon">↑</span> Upload Resume</a>
+      <a href="result.html" class="nav-item"><span class="nav-icon">◈</span> Analysis Report</a>
+      <a href="dashboard.html#history" class="nav-item"><span class="nav-icon">≡</span> Resume History</a>
+      <a href="#" class="nav-item"><span class="nav-icon">⚙</span> Settings</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item logout" id="logoutBtn"><span class="nav-icon">⏻</span> Logout</a>
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+  <main class="dashboard-main">
+    <header class="dash-header">
+      <div class="dash-greeting">
+        <h1>Upload Resume <span class="blink-cursor">_</span></h1>
+        <p>Drag, drop or browse to analyze your resume</p>
+      </div>
+    </header>
+
+    <div class="upload-layout">
+      <!-- Upload Zone -->
+      <div class="upload-zone-container">
+        <div class="upload-card">
+          <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon-wrap">
+              <div class="upload-icon-ring"></div>
+              <span class="upload-icon">↑</span>
+            </div>
+            <h2>Drop Your Resume Here</h2>
+            <p>Supports <strong>PDF</strong> files up to 5MB</p>
+            <span class="upload-or">— or —</span>
+            <label class="btn-upload-browse" for="fileInput">Browse File</label>
+            <input type="file" id="fileInput" accept=".pdf" hidden/>
+          </div>
+
+          <!-- File Preview (hidden by default) -->
+          <div class="file-preview" id="filePreview" style="display:none;">
+            <div class="file-preview-icon">📄</div>
+            <div class="file-preview-info">
+              <span class="file-name" id="fileName">resume.pdf</span>
+              <span class="file-size" id="fileSize">0 KB</span>
+            </div>
+            <button class="file-remove" id="removeFile">✕</button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="upload-progress" id="uploadProgress" style="display:none;">
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-steps" id="progressSteps">
+              <span class="progress-step active" data-step="1">Uploading</span>
+              <span class="progress-step" data-step="2">Parsing</span>
+              <span class="progress-step" data-step="3">Analyzing</span>
+              <span class="progress-step" data-step="4">Scoring</span>
+            </div>
+            <p class="progress-label" id="progressLabel">Initializing...</p>
+          </div>
+
+          <!-- Job Role Selection -->
+          <div class="job-role-section" id="jobRoleSection" style="display:none;">
+            <h3>Target Job Role <span class="optional">(optional)</span></h3>
+            <p>Select a role to get tailored gap analysis</p>
+            <div class="role-grid">
+              <button class="role-btn" data-role="frontend">Frontend Developer</button>
+              <button class="role-btn" data-role="backend">Backend Developer</button>
+              <button class="role-btn" data-role="fullstack">Full Stack Developer</button>
+              <button class="role-btn" data-role="data-scientist">Data Scientist</button>
+              <button class="role-btn" data-role="devops">DevOps Engineer</button>
+              <button class="role-btn" data-role="ml-engineer">ML Engineer</button>
+              <button class="role-btn" data-role="android">Android Developer</button>
+              <button class="role-btn" data-role="ios">iOS Developer</button>
+            </div>
+          </div>
+
+          <!-- Analyze Button -->
+          <div class="upload-actions" id="uploadActions" style="display:none;">
+            <button class="btn-primary btn-analyze" id="analyzeBtn">
+              <span class="btn-text">⟶ Analyze Resume</span>
+            </button>
+            <p class="upload-note">Analysis takes 5–15 seconds</p>
+          </div>
+        </div>
+
+        <!-- Upload Tips -->
+        <div class="upload-tips">
+          <h3>Tips for Best Results</h3>
+          <ul>
+            <li><span class="tip-check">✓</span> Use a PDF — it preserves formatting</li>
+            <li><span class="tip-check">✓</span> Include a clear Skills section</li>
+            <li><span class="tip-check">✓</span> List your experience with dates</li>
+            <li><span class="tip-check">✓</span> Add GitHub / portfolio links</li>
+            <li><span class="tip-x">✗</span> Avoid complex tables or columns</li>
+            <li><span class="tip-x">✗</span> Don't use image-based text</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sidebar Info Panel -->
+      <div class="upload-info-panel">
+        <div class="info-card">
+          <h3>How We Analyze</h3>
+          <div class="analysis-steps">
+            <div class="a-step">
+              <div class="a-step-num">01</div>
+              <div>
+                <strong>Text Extraction</strong>
+                <p>We parse your PDF and extract all text content</p>
+              </div>
+            </div>
+            <div class="a-step">
+              <div class="a-step-num">02</div>
+              <div>
+                <strong>Skill Detection</strong>
+                <p>AI identifies 200+ technical and soft skills</p>
+              </div>
+            </div>
+            <div class="a-step">
+              <div class="a-step-num">03</div>
+              <div>
+                <strong>ATS Scoring</strong>
+                <p>Calculate score across 4 weighted categories</p>
+              </div>
+            </div>
+            <div class="a-step">
+              <div class="a-step-num">04</div>
+              <div>
+                <strong>Recommendations</strong>
+                <p>Generate personalized AI improvement tips</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-card sample-scores">
+          <h3>Score Benchmarks</h3>
+          <div class="benchmark">
+            <span class="bench-range">90–100%</span>
+            <div class="bench-bar"><div style="width:100%; background:#00ff88;"></div></div>
+            <span class="bench-label excellent">Excellent</span>
+          </div>
+          <div class="benchmark">
+            <span class="bench-range">75–89%</span>
+            <div class="bench-bar"><div style="width:80%; background:#88ff00;"></div></div>
+            <span class="bench-label good">Good</span>
+          </div>
+          <div class="benchmark">
+            <span class="bench-range">60–74%</span>
+            <div class="bench-bar"><div style="width:60%; background:#ffcc00;"></div></div>
+            <span class="bench-label average">Average</span>
+          </div>
+          <div class="benchmark">
+            <span class="bench-range">0–59%</span>
+            <div class="bench-bar"><div style="width:35%; background:#ff4444;"></div></div>
+            <span class="bench-label poor">Needs Work</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/upload.js"></script>
+</body>
+</html>

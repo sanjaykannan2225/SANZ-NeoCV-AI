@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — SANZ NeoCV AI</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <link rel="stylesheet" href="css/responsive.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="logo-bracket">[</span><span class="logo-text">SANZ</span><span class="logo-accent">NeoCV</span><span class="logo-bracket">]</span>
+    </div>
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar" id="userAvatar">J</div>
+      <div class="user-info">
+        <span class="user-name" id="userName">John Doe</span>
+        <span class="user-role">Resume Analyst</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="dashboard.html" class="nav-item active">
+        <span class="nav-icon">⬡</span> Dashboard
+      </a>
+      <a href="upload.html" class="nav-item">
+        <span class="nav-icon">↑</span> Upload Resume
+      </a>
+      <a href="result.html" class="nav-item">
+        <span class="nav-icon">◈</span> Analysis Report
+      </a>
+      <a href="#settings" class="nav-item">
+        <span class="nav-icon">⚙</span> Settings
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="index.html" class="nav-item logout" id="logoutBtn">
+        <span class="nav-icon">⏻</span> Logout
+      </a>
+    </div>
+  </aside>
+
+  <!-- Mobile Sidebar Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+  <!-- Main Content -->
+  <main class="dashboard-main">
+    <!-- Top Bar -->
+    <header class="dash-header">
+      <div class="dash-greeting">
+        <h1>Intelligence Dashboard <span class="blink-cursor">_</span></h1>
+        <p class="dash-date" id="dashDate"></p>
+      </div>
+      <div class="dash-actions">
+        <a href="upload.html" class="btn-primary btn-sm">+ New Analysis</a>
+      </div>
+    </header>
+
+    <!-- Stats Row -->
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statATS">--</span>
+          <span class="stat-name">Latest ATS Score</span>
+        </div>
+        <div class="stat-trend up">↑ 12%</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚡</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statSkills">--</span>
+          <span class="stat-name">Skills Detected</span>
+        </div>
+        <div class="stat-trend up">↑ 3 new</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">⚠</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statMissing">--</span>
+          <span class="stat-name">Missing Skills</span>
+        </div>
+        <div class="stat-trend down">↓ Needs work</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📄</div>
+        <div class="stat-info">
+          <span class="stat-val" id="statResumes">--</span>
+          <span class="stat-name">Resumes Analyzed</span>
+        </div>
+        <div class="stat-trend neutral">Total uploads</div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <div class="dash-grid">
+      <!-- ATS Score Card -->
+      <div class="dash-card ats-card">
+        <div class="card-header">
+          <h2>ATS Score</h2>
+          <span class="card-tag">LIVE</span>
+        </div>
+        <div class="ats-meter-wrapper">
+          <div class="ats-meter" id="atsMeter">
+            <svg viewBox="0 0 200 200" class="ats-svg">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1"/>
+                  <stop offset="100%" style="stop-color:#00ccff;stop-opacity:1"/>
+                </linearGradient>
+              </defs>
+              <!-- Background ring -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#1a1a1a" stroke-width="16"/>
+              <!-- Score ring -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="url(#scoreGrad)"
+                stroke-width="16" stroke-linecap="round"
+                stroke-dasharray="502" stroke-dashoffset="502"
+                transform="rotate(-90 100 100)"
+                id="scoreRing" class="score-ring"/>
+              <!-- Glow ring -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#00ff88"
+                stroke-width="2" stroke-dasharray="502" stroke-dashoffset="502"
+                transform="rotate(-90 100 100)"
+                id="glowRing" class="glow-ring" style="filter:blur(4px); opacity:0.5"/>
+            </svg>
+            <div class="ats-score-center">
+              <span class="ats-score-val" id="atsVal">0</span>
+              <span class="ats-score-pct">%</span>
+              <span class="ats-score-label">ATS Score</span>
+            </div>
+          </div>
+          <div class="ats-breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">Skills</span>
+              <div class="breakdown-bar"><div class="breakdown-fill" style="width:0%" data-width="75%"></div></div>
+              <span class="breakdown-val">40%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Keywords</span>
+              <div class="breakdown-bar"><div class="breakdown-fill" style="width:0%" data-width="60%"></div></div>
+              <span class="breakdown-val">20%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Experience</span>
+              <div class="breakdown-bar"><div class="breakdown-fill" style="width:0%" data-width="85%"></div></div>
+              <span class="breakdown-val">20%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Education</span>
+              <div class="breakdown-bar"><div class="breakdown-fill" style="width:0%" data-width="90%"></div></div>
+              <span class="breakdown-val">20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Skills Detected -->
+      <div class="dash-card skills-card">
+        <div class="card-header">
+          <h2>Detected Skills</h2>
+          <span class="card-count" id="skillCount">0 skills</span>
+        </div>
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Populated by JS -->
+          <div class="empty-state">Upload a resume to see detected skills</div>
+        </div>
+      </div>
+
+      <!-- AI Suggestions -->
+      <div class="dash-card suggestions-card">
+        <div class="card-header">
+          <h2>AI Recommendations</h2>
+          <span class="card-tag ai-tag">AI</span>
+        </div>
+        <div class="suggestions-list" id="suggestionsList">
+          <div class="empty-state">No analysis yet. Upload your resume first.</div>
+        </div>
+      </div>
+
+      <!-- Missing Skills -->
+      <div class="dash-card missing-card">
+        <div class="card-header">
+          <h2>Missing Skills</h2>
+          <span class="card-tag warn-tag">⚠ GAP</span>
+        </div>
+        <div class="missing-list" id="missingList">
+          <div class="empty-state">Analyze a resume to see skill gaps</div>
+        </div>
+      </div>
+
+      <!-- Analytics Chart -->
+      <div class="dash-card chart-card">
+        <div class="card-header">
+          <h2>Score History</h2>
+          <select class="chart-filter" id="chartFilter">
+            <option>Last 7 days</option>
+            <option>Last 30 days</option>
+            <option>All time</option>
+          </select>
+        </div>
+        <div class="chart-container">
+          <canvas id="scoreChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Skill Distribution Chart -->
+      <div class="dash-card chart-card chart-sm">
+        <div class="card-header">
+          <h2>Skill Distribution</h2>
+        </div>
+        <div class="chart-container chart-sm-container">
+          <canvas id="skillChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="js/particles.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
